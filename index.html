@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="app-title">Weather App</h1>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    class="search-input" 
+                    placeholder="Enter city name (e.g., London, New York, Addis Ababa)..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <span class="search-icon">🔍</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">⚠️</span>
+            <p id="errorText">City not found. Please try again.</p>
+        </div>
+
+        <!-- Current Weather -->
+        <div class="weather-card" id="weatherCard">
+            <div class="weather-main">
+                <div class="weather-info">
+                    <h2 class="city-name" id="cityName">London</h2>
+                    <p class="weather-date" id="weatherDate">Today</p>
+                    <div class="temperature">
+                        <span class="temp-value" id="temperature">22</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <p class="weather-condition" id="weatherCondition">Partly Cloudy</p>
+                </div>
+                <div class="weather-icon">
+                    <img id="weatherIcon" src="" alt="Weather Icon">
+                </div>
+            </div>
+            
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-icon">💧</span>
+                    <div class="detail-info">
+                        <p class="detail-label">Humidity</p>
+                        <p class="detail-value" id="humidity">65%</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">💨</span>
+                    <div class="detail-info">
+                        <p class="detail-label">Wind Speed</p>
+                        <p class="detail-value" id="windSpeed">12 km/h</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">👁️</span>
+                    <div class="detail-info">
+                        <p class="detail-label">Visibility</p>
+                        <p class="detail-value" id="visibility">10 km</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">🌡️</span>
+                    <div class="detail-info">
+                        <p class="detail-label">Feels Like</p>
+                        <p class="detail-value" id="feelsLike">25°C</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="forecast-section" id="forecastSection">
+            <h3 class="forecast-title">5-Day Forecast</h3>
+            <div class="forecast-container" id="forecastContainer">
+                <!-- Forecast items will be dynamically generated -->
+            </div>
+        </div>
+
+        <!-- Weather Statistics Section -->
+        <div class="stats-section" id="statsSection">
+            <h3 class="stats-title">Weather Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h4>Pressure</h4>
+                        <p id="pressure">1013 hPa</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌅</div>
+                    <div class="stat-info">
+                        <h4>Sunrise</h4>
+                        <p id="sunrise">06:30 AM</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌇</div>
+                    <div class="stat-info">
+                        <h4>Sunset</h4>
+                        <p id="sunset">07:45 PM</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧭</div>
+                    <div class="stat-info">
+                        <h4>Wind Direction</h4>
+                        <p id="windDirection">NW</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">☁️</div>
+                    <div class="stat-info">
+                        <h4>Cloud Cover</h4>
+                        <p id="cloudCover">25%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌡️</div>
+                    <div class="stat-info">
+                        <h4>UV Index</h4>
+                        <p id="uvIndex">5 (Moderate)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hourly Forecast Section -->
+        <div class="hourly-section" id="hourlySection">
+            <h3 class="hourly-title">24-Hour Forecast</h3>
+            <div class="hourly-container" id="hourlyContainer">
+                <!-- Hourly items will be dynamically generated -->
+            </div>
+        </div>
+
+        <!-- Weather Tips Section -->
+        <div class="tips-section">
+            <h3 class="tips-title">Weather Tips</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">☂️</div>
+                    <h4>Rainy Day</h4>
+                    <p>Don't forget your umbrella! Check the hourly forecast for rain intensity.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">☀️</div>
+                    <h4>Sunny Weather</h4>
+                    <p>Perfect day for outdoor activities! Don't forget sunscreen and stay hydrated.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">❄️</div>
+                    <h4>Cold Weather</h4>
+                    <p>Layer up and keep warm! Check for ice on roads and walkways.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💨</div>
+                    <h4>Windy Conditions</h4>
+                    <p>Secure loose items and be cautious when driving or walking outdoors.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Weather App. Data provided by OpenWeatherMap.</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">About</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
